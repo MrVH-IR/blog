@@ -82,7 +82,7 @@ func (h *Handler) List(w http.ResponseWriter, r *http.Request) {
 
 func ParseUserID(value string) (int, error) {
 	var id int
-	_, err := fmt.Sscan(value, &id)
+	id, err := strconv.Atoi(value)
 	if err != nil || id <= 0 {
 		return 0, errors.New("invalid user ID")
 	}
