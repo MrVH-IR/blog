@@ -33,9 +33,9 @@ func (s *Service) Create(ctx context.Context, userID int, req *CreateRequest) (*
 		return nil, ErrInvalidSlug
 	case req.Status != "draft" && req.Status != "published":
 		return nil, ErrInvalidStatus
-	case len(req.Title) > 255:
+	case utf8.RuneCountInString(req.Title) > 255:
 		return nil, ErrInvalidTitle
-	case len(req.Slug) > 255:
+	case utf8.RuneCountInString(req.Slug) > 255:
 		return nil, ErrInvalidSlug
 	}
 
